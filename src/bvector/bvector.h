@@ -23,6 +23,8 @@ int vect_erase_core(vector* const self, size_t idx); // удаление эле�
 void vec_clear_core(vector* const self); // зануление счетчика данных вектора
 int vec_reserve_core(vector* const self, size_t capacity); // резервирование нужного объёма данных
 int vec_empty_core(const vector* const self); // проверка вектора на пустоту
+void* vec_getitem_core(const vector* const self, size_t idx); // взятие адреса элемента
+
 
 // инициализация вектора 
 #define bvector(NAME, TYPE)\
@@ -63,6 +65,9 @@ static inline int NAME##_res(vector* const self, size_t capacity){\
 }\
 static inline int NAME##_empty(const vector* const self){\
 	return vec_empty_core(self);\
+}\
+static inline TYPE* NAME##_gi(const vector* const self, size_t idx){\
+	return (TYPE*)vec_getitem_core(self, idx);\
 }
 
 #endif // !__BVECTOR__H
