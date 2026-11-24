@@ -184,14 +184,14 @@ int vec_empty_core(const vector* const self) {
 	return self->count == 0;
 }
 
-void* vec_getitem_core(const vector* const self, size_t idx) {
+void* vec_getitem_core(const vector* self, size_t idx) {
 	if (self == NULL || self->data == NULL || idx >= self->count || self->sizetype == 0) {
-		return SIZE_MAX;
+		return NULL;
 	}
 
-	const uint8_t const* byte = (const uint8_t const*)self->data;
+	const uint8_t* byte = (const uint8_t*)self->data;
 
 	byte = (byte + (idx * self->sizetype));
 
-	return byte;
+	return (void*)byte;
 }
