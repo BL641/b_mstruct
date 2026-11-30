@@ -11,9 +11,9 @@ struct _array {
 array* array_init_core(size_t capacity, size_t sizetype) {
 	if (capacity == 0 || sizetype == 0) return NULL;
 
-	array* new_arr = (array*)malloc(sizeof(array)); if (new_arr == NULL) return NULL;	
+	array* new_arr = (array*)malloc(sizeof(array)); if (new_arr == NULL) return NULL;
 	new_arr->data = malloc(capacity * sizetype);
-	
+
 	if (new_arr->data == NULL) {
 		free(new_arr);
 		return NULL;
@@ -41,7 +41,7 @@ int array_append_core(array* const self, const void* const data) {
 
 	uint8_t* byte = (uint8_t*)self->data + (self->count * self->sizetype);
 	copy_data(byte, data, self->sizetype);
-	
+
 	self->count++;
 	return 0;
 }
@@ -80,7 +80,7 @@ size_t array_msize_core(const array* const self) {
 
 int array_empty_core(const array* const self) {
 	if (self == NULL) return NULLERR;
-	
+
 	return self->count == 0;
 }
 
@@ -112,10 +112,10 @@ int array_remove_core(array* const self, size_t idx) {
 	if (idx >= self->count || self->count == 0) return SIZEERR;
 
 	uint8_t* s = (uint8_t*)self->data;
-	
+
 	for (size_t i = idx; i < self->count - 1; i++) {
 		copy_data((s + (i * self->sizetype)), (s + ((i + 1) * self->sizetype)), self->sizetype);
- 	}
+	}
 
 	self->count--;
 	return 0;
@@ -125,4 +125,12 @@ void array_free_core(array* self) {
 	if (self == NULL || self->data == NULL) return;
 	free(self->data);
 	free(self);
+}
+
+void* array_getitem_core(const array* const self, size_t idx){
+	if (self == NULL || self->data == NULL) return NULL;
+
+	const uint8_t* byte = (uint8_t*)self->data;
+
+	return (byte + (idx * self->sizetype));
 }

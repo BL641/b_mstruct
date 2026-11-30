@@ -23,6 +23,7 @@ void array_zeroat_core(array* const self, size_t idx); // зануление о�
 int array_remove_core(array* const self, size_t idx); // удаление элемента
 void array_pop_core(array* const self); // удаление крайнего элемента с конца
 void array_free_core(array* self); // освобождение контейнера array
+void* array_getitem_core(const array* const self, size_t idx);
 
 #define barray(NAME, TYPE)\
 static inline array* NAME##_init(size_t capacity){\
@@ -68,6 +69,9 @@ static inline void NAME##_pop(array* const self){\
 }\
 static inline void NAME##_free(array* self){\
 	array_free_core(self);\
-}
+}\
+static inline TYPE* NAME##_gi(const array* const self, size_t idx){\
+	return (TYPE*)array_getitem_core(self, idx);\
+}\
 
 #endif 
