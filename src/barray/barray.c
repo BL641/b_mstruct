@@ -130,7 +130,7 @@ void array_free_core(array* self) {
 void* array_getitem_core(const array* const self, size_t idx){
 	if (self == NULL || self->data == NULL) return NULL;
 
-	const uint8_t* byte = (uint8_t*)self->data;
+	uint8_t* byte = (uint8_t*)self->data;
 
 	return (byte + (idx * self->sizetype));
 }

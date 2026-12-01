@@ -6,11 +6,12 @@
 
 const char* bstrerr(int errc) {
 	switch (errc) {
-	case 0: return "All is good";
-	case NULLERR: return "Nullptr error";
-	case MEMERR: return "Mem alloc error";
-	case SIZEERR: return "Size error";
-	default: return "Unknown error";
+	case 0: return "All is good\n";
+	case NULLERR: return "Nullptr error\n";
+	case MEMERR: return "Mem alloc error\n";
+	case SIZEERR: return "Size error\n";
+	case FULLERR: return "Struct is full\n";
+	default: return "Unknown error\n";
 	}
 }
 

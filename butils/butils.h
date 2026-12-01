@@ -8,7 +8,8 @@
 enum errors {
 	NULLERR = 1,
 	MEMERR = 2,
-	SIZEERR = 3
+	SIZEERR = 3,
+	FULLERR = 4
 };
 
 const char* bstrerr(int errc); // обработчик ошибок библиотеки
