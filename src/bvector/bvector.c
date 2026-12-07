@@ -195,3 +195,12 @@ void* vec_getitem_core(const vector* self, size_t idx) {
 
 	return (void*)byte;
 }
+
+int vec_qsort_core(vector* const self, int (*compare)(const void* atrf, const void* atrs)) {
+	if (self == NULL || self->data == NULL || compare == NULL) return NULLERR; 
+	if (self->capacity == 0 || self->sizetype == 0) return SIZEERR;
+
+	qsort(self->data, self->count, self->sizetype, compare);
+
+	return 0;
+}

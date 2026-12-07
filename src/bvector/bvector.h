@@ -24,7 +24,7 @@ void vec_clear_core(vector* const self); // зануление счетчика 
 int vec_reserve_core(vector* const self, size_t capacity); // резервирование нужного объёма данных
 int vec_empty_core(const vector* const self); // проверка вектора на пустоту
 void* vec_getitem_core(const vector* self, size_t idx); // взятие адреса элемента
-
+int vec_qsort_core(vector* const self, int (*compare)(const void* atrf, const void* atrs)); // быстрая сортировка
 
 // инициализация вектора 
 #define bvector(NAME, TYPE)\
@@ -68,6 +68,9 @@ static inline int NAME##_empty(const vector* const self){\
 }\
 static inline TYPE* NAME##_gi(const vector* self, size_t idx){\
 	return (TYPE*)vec_getitem_core(self, idx);\
+}\
+static inline int NAME##_qsort(vector* const self, int (*compare)(const void* atrf, const void* atrs)){\
+	return vec_qsort_core(self, compare);\
 }
 
 #endif // !__BVECTOR__H
