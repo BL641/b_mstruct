@@ -48,6 +48,31 @@ int queue_pop_core(queue* const self) {
 	return 0;
 }
 
+int queue_empty_core(queue* const self) {
+	if (self == NULL || self->data == NULL) return NULLERR;	
+	if (self->capacity == 0 || self->sizetype == 0) return SIZEERR;
+
+	return self->size == 0; 
+}
+
+void* queue_begin_core(const queue* const self) {
+	if (self == NULL || self->data == NULL) return NULL;
+	if (self->sizetype == 0 || self->capacity == 0 ) return NULL; 
+
+	uint8_t* byte = (uint8_t*)self->data + ((self->head) * self->sizetype);
+
+	return (void*)byte;
+}
+
+void* queue_end_core(const queue* const self) {
+	if (self == NULL || self->data == NULL) return NULL;
+	if (self->sizetype == 0 || self->capacity == 0) return NULL;
+
+	uint8_t* byte = (uint8_t*)self->data + ((self->tail) * self->sizetype);
+	
+	return (void*)byte;
+} 
+
 
 void queue_free(queue* self) {
 	if (self == NULL) return;
