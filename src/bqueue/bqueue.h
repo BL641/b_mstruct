@@ -37,6 +37,12 @@ static inline int NAME##_pop(queue* const self) {\
 }\
 static inline int NAME##_empty(queue* const self) {\
 	return queue_empty_core(self);\
+}\
+static inline TYPE* NAME##_beg(const queue* const self){\
+	return (TYPE*)queue_begin_core(self);\
+}\
+static inline TYPE* NAME##_end(const queue* const self){\
+	return (TYPE*)queue_end_core(self);\
 }
 
 #endif // !BQUEUE_H

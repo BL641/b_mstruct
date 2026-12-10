@@ -20,13 +20,47 @@ queue* queue_init_core(const size_t capacity, const size_t sizetype) {
 	return nque;
 }
 
+static inline int queue_resize_core(queue* const self) {
+	if (self == NULL || self->data == NULL) return NULLERR;
+	if (self->sizetype == 0 || self->capacity == 0) return SIZEERR;
+
+	size_t new_cap = self->capacity * 2;
+	void* new_data = malloc(new_cap * self->sizetype);
+	if (new_data == NULL) {
+		return MEMERR;
+	}
+
+	uint8_t* byte = NULL;
+	size_t copy_sz = 0;
+	if (self->head >= self->tail) {
+		byte = (uint8_t*)self->data + (self->head * self->sizetype);
+		copy_sz = (self->capacity * self->sizetype) - (self->head * self->sizetype);
+		copy_data(new_data, byte, copy_sz);
+		byte = (uint8_t*)self->data;
+		copy_data((uint8_t*)new_data + copy_sz, byte, self->head * self->sizetype);
+	}
+	else if (self->head < self->tail){
+		copy_data(new_data, self->data, self->capacity * self->sizetype);
+	}
+
+	free(self->data);
+	self->data = new_data;
+	self->capacity = new_cap;
+	self->tail = self->size;
+	self->head = 0;
+
+	return 0;
+}
 
 int queue_push_core(queue* const self, const void* const data) {
 	if (self == NULL || self->data == NULL || data == NULL) return NULLERR;
 	if (self->capacity == 0) return SIZEERR;
 
 	if (self->size >= self->capacity) {
-		return FULLERR;
+		int res = queue_resize_core(self);
+		if (res != 0){
+			return res;
+		}
 	}
 
 	uint8_t* bytes = (uint8_t*)self->data + ((self->tail % self->capacity) * self->sizetype);
@@ -68,7 +102,7 @@ void* queue_end_core(const queue* const self) {
 	if (self == NULL || self->data == NULL) return NULL;
 	if (self->sizetype == 0 || self->capacity == 0) return NULL;
 
-	uint8_t* byte = (uint8_t*)self->data + ((self->tail) * self->sizetype);
+	uint8_t* byte = (uint8_t*)self->data + (self->tail * self->sizetype);
 	
 	return (void*)byte;
 } 
